@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: #29242c; background: #f7f5f6; }
+button, a, input, textarea, select { outline-offset: 3px; }
+:focus-visible { outline: 3px solid #806a87; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+.glass { background: rgba(255,255,255,.76); backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,.7); }
+.admin-field { width: 100%; border: 1px solid #ded9df; border-radius: 12px; background: white; padding: .72rem .85rem; font-size: .9rem; }
+.admin-label { display: grid; gap: .42rem; color: #4a434d; font-size: .85rem; font-weight: 600; }
+.primary-button { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: 12px; background: #332c36; color: white; padding: .72rem 1rem; font-weight: 650; transition: .2s; cursor: pointer; }
+.primary-button:hover { background: #4c414f; transform: translateY(-1px); }
+.secondary-button { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border: 1px solid #ded9df; border-radius: 12px; background: white; padding: .7rem 1rem; font-weight: 600; cursor: pointer; }

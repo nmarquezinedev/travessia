@@ -1,0 +1,2 @@
+import { describe,expect,it } from "vitest"; import { importSchema,linkSchema } from ".";
+describe("validações",()=>{it("rejeita protocolo perigoso no formulário",()=>expect(()=>linkSchema.parse({title:"Teste",url:"javascript:alert(1)",is_active:true,is_featured:false,open_new_tab:true})).toThrow());it("rejeita importação com campo administrativo",()=>expect(()=>importSchema.parse({version:1,profile:{display_name:"Nicole",username:"nicole",analytics_enabled:true,qr_code_enabled:true,owner_id:"segredo"},appearance:{},links:[],socialLinks:[]})).toThrow())});
