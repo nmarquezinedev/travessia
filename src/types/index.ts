@@ -23,16 +23,6 @@ export interface LinkItem {
   updated_at?: string;
 }
 
-export interface SocialLink {
-  id: string;
-  profile_id: string;
-  platform: string;
-  url: string;
-  icon?: string | null;
-  is_active: boolean;
-  position: number;
-}
-
 export interface Profile {
   id: string;
   owner_id: string;
@@ -93,8 +83,7 @@ export interface Appearance {
 }
 
 export interface PublicPageData {
-  profile: Profile;
+  profile: Omit<Profile, "owner_id" | "contact_email">;
   appearance: Appearance;
   links: LinkItem[];
-  socialLinks: SocialLink[];
 }

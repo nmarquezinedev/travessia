@@ -1,6 +1,7 @@
 "use client";
 
-import { BarChart3, Eye, ImageIcon, LayoutDashboard, Link2, LogOut, Menu, Palette, Settings, Share2, UserRound, X } from "lucide-react";
+import React from "react";
+import { BarChart3, Eye, ImageIcon, LayoutDashboard, Link2, LogOut, Menu, Palette, Settings, UserRound, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
@@ -12,7 +13,6 @@ const items = [
   ["/admin/links", "Links", Link2],
   ["/admin/perfil", "Perfil", UserRound],
   ["/admin/aparencia", "Aparência", Palette],
-  ["/admin/redes-sociais", "Redes sociais", Share2],
   ["/admin/imagens", "Imagens", ImageIcon],
   ["/admin/analytics", "Analytics", BarChart3],
   ["/admin/configuracoes", "Configurações", Settings],

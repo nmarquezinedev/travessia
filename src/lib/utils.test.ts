@@ -1,13 +1,22 @@
 import { describe, expect, it } from "vitest";
-import { calculateCtr, isLinkPublic, isSafeUrl, normalizeUrl } from "./utils";
+import { calculateCtr, isLinkPublic, isSafeUrl, normalizeUrl, sanitizeFileName } from "./utils";
 
 describe("URLs seguras", () => {
   it.each(["https://example.com", "http://example.com", "mailto:nicole@example.com", "tel:+5511999999999"])("aceita %s", (url) => expect(isSafeUrl(url)).toBe(true));
-  it.each(["javascript:alert(1)", "data:text/html,x", "file:///etc/passwd", "vbscript:msgbox(1)"])("bloqueia %s", (url) => expect(isSafeUrl(url)).toBe(false));
+  it.each(["javascript:alert(1)", "data:text/html,x", "file:///etc/passwd", "vbscript:msgbox(1)", "//example.com", "https://user:pass@example.com", "\u0000https://example.com"])("bloqueia %s", (url) => expect(isSafeUrl(url)).toBe(false));
   it("normaliza domínio, e-mail e telefone", () => {
     expect(normalizeUrl("example.com")).toBe("https://example.com");
     expect(normalizeUrl("nicole@example.com")).toBe("mailto:nicole@example.com");
     expect(normalizeUrl("+55 (11) 99999-9999")).toBe("tel:+5511999999999");
+  });
+});
+
+describe("nomes de arquivo", () => {
+  it("remove travessia, separadores e limita o tamanho", () => {
+    const result = sanitizeFileName("../Pasta/arquivo com espaço.png");
+    expect(result).not.toContain("..");
+    expect(result).not.toContain("/");
+    expect(result.length).toBeLessThanOrEqual(120);
   });
 });
 

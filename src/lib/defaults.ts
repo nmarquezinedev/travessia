@@ -43,7 +43,6 @@ export const defaultAppearance: Appearance = {
 export const demoData: PublicPageData = {
   profile: {
     id: "00000000-0000-0000-0000-000000000001",
-    owner_id: "00000000-0000-0000-0000-000000000000",
     display_name: "Nicole",
     username: "nicole",
     bio: "Meus links e contatos oficiais",
@@ -51,7 +50,6 @@ export const demoData: PublicPageData = {
     banner_url: null,
     banner_link: null,
     footer_text: "Feito com carinho por Nicole",
-    contact_email: "nicole@example.com",
     seo_title: "Nicole — Links oficiais",
     seo_description: "Encontre os links e contatos oficiais da Nicole.",
     share_image_url: null,
@@ -64,9 +62,5 @@ export const demoData: PublicPageData = {
     { id: "2", profile_id: "demo", title: "Instagram", description: "Acompanhe meu dia a dia", url: "https://example.com/instagram-placeholder", is_featured: false, is_active: true, open_new_tab: true, position: 1 },
     { id: "3", profile_id: "demo", title: "Meu site", description: "Conheça meu trabalho", url: "https://example.com/site-placeholder", is_featured: false, is_active: true, open_new_tab: true, position: 2 },
     { id: "4", profile_id: "demo", title: "Contato", description: "Envie uma mensagem", url: "mailto:nicole@example.com", is_featured: false, is_active: true, open_new_tab: false, position: 3 },
-  ],
-  socialLinks: [
-    { id: "s1", profile_id: "demo", platform: "Instagram", url: "https://example.com/instagram-placeholder", is_active: true, position: 0 },
-    { id: "s2", profile_id: "demo", platform: "WhatsApp", url: "https://example.com/whatsapp-placeholder", is_active: true, position: 1 },
   ],
 };

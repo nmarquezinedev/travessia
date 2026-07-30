@@ -1,3 +1,18 @@
 "use client";
 import { useEffect } from "react";
-export function ViewTracker({profileId,enabled}:{profileId:string;enabled:boolean}){useEffect(()=>{if(enabled)fetch("/api/analytics/view",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({profileId}),keepalive:true}).catch(()=>{})},[profileId,enabled]);return null}
+import { isUuid } from "@/lib/analytics";
+
+const tracked = new Set<string>();
+export function ViewTracker({ profileId, enabled }: { profileId: string; enabled: boolean }) {
+  useEffect(() => {
+    if (!enabled || !isUuid(profileId) || tracked.has(profileId)) return;
+    tracked.add(profileId);
+    fetch("/api/analytics/view", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ profileId }),
+      keepalive: true,
+    }).catch(() => tracked.delete(profileId));
+  }, [profileId, enabled]);
+  return null;
+}

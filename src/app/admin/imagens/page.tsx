@@ -1,4 +1,11 @@
-"use client";
-import { ImageUp, Upload } from "lucide-react";import {PageHeader}from "@/components/admin/page-header";import{toast}from"sonner";
-const types=["Avatar","Banner","Imagem de fundo","Imagem de compartilhamento"];
-export default function Imagens(){async function upload(file:File|null){if(!file)return;if(file.size>5*1024*1024||!["image/jpeg","image/png","image/webp"].includes(file.type)){toast.error("Use JPG, PNG ou WEBP com até 5 MB.");return}const body=new FormData();body.append("file",file);const res=await fetch("/api/upload",{method:"POST",body});toast[res.ok?"success":"error"](res.ok?"Imagem enviada.":"Não foi possível enviar a imagem.");}return <><PageHeader title="Imagens" description="Envie e organize os arquivos usados na página."/><div className="grid gap-4 sm:grid-cols-2">{types.map(t=><label key={t} className="group grid min-h-48 cursor-pointer place-items-center rounded-2xl border-2 border-dashed border-neutral-300 bg-white p-6 text-center hover:border-[#927b99]"><span><ImageUp className="mx-auto text-[#806a87]"/><strong className="mt-3 block">{t}</strong><span className="mt-1 block text-xs text-neutral-500">JPG, PNG ou WEBP · máximo 5 MB</span><span className="secondary-button mt-4 text-sm"><Upload size={16}/>Selecionar imagem</span></span><input className="sr-only" type="file" accept=".jpg,.jpeg,.png,.webp" onChange={e=>upload(e.target.files?.[0]??null)}/></label>)}</div></>}
+import { PageHeader } from "@/components/admin/page-header";
+import { ImagesManager } from "@/components/admin/images-manager";
+import { getAdminData } from "@/services/admin-data";
+
+export default async function ImagesPage() {
+  const data = await getAdminData();
+  return <>
+    <PageHeader title="Imagens" description="Gerencie as imagens usadas no perfil, na aparência e no compartilhamento." />
+    <ImagesManager profile={data.profile} appearance={data.appearance} />
+  </>;
+}

@@ -1,8 +1,19 @@
 import { BarChart3, Eye, Link2, MousePointerClick } from "lucide-react";
 import { PageHeader } from "@/components/admin/page-header";
+import { getAdminData } from "@/services/admin-data";
+import { getAnalyticsData } from "@/services/analytics";
 
-const stats = [["Visualizações", "1.284", Eye, "+12%"], ["Cliques", "642", MousePointerClick, "+8%"], ["Taxa de cliques", "50%", BarChart3, "+2,4%"], ["Links ativos", "4", Link2, "de 4"]];
-export default function Dashboard() { return <><PageHeader title="Olá, Nicole" description="Aqui está o resumo da sua página." />
-  <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{stats.map(([label, value, Icon, detail]) => <article key={label as string} className="rounded-2xl border border-neutral-200 bg-white p-5 shadow-sm"><div className="flex items-center justify-between"><span className="text-sm text-neutral-500">{label as string}</span><Icon className="text-[#806a87]" size={19} /></div><strong className="mt-3 block text-2xl">{value as string}</strong><span className="mt-1 block text-xs text-emerald-700">{detail as string}</span></article>)}</section>
-  <section className="mt-6 grid gap-5 lg:grid-cols-[1.3fr_.7fr]"><article className="rounded-2xl border border-neutral-200 bg-white p-6"><h2 className="font-semibold">Desempenho recente</h2><div className="mt-5 flex h-52 items-end gap-2" aria-label="Gráfico ilustrativo dos últimos sete dias">{[42,65,48,82,62,90,76].map((n,i)=><div key={i} className="flex-1 rounded-t-lg bg-gradient-to-t from-[#806a87] to-[#d5c7d9]" style={{height:`${n}%`}} />)}</div></article>
-  <article className="rounded-2xl border border-neutral-200 bg-white p-6"><h2 className="font-semibold">Próximos passos</h2><ul className="mt-4 space-y-3 text-sm text-neutral-600"><li>✓ Revise seus links publicados</li><li>✓ Personalize sua imagem de compartilhamento</li><li>• Configure seu domínio personalizado</li></ul></article></section></>; }
+export default async function Dashboard() {
+  const [admin, analytics] = await Promise.all([getAdminData(), getAnalyticsData()]);
+  const active = admin.links.filter((link) => link.is_active).length;
+  const stats = [
+    ["Visualizações", analytics.views.toLocaleString("pt-BR"), Eye],
+    ["Cliques", analytics.clicks.toLocaleString("pt-BR"), MousePointerClick],
+    ["Taxa de cliques", `${analytics.clickRate.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}%`, BarChart3],
+    ["Links ativos", active.toLocaleString("pt-BR"), Link2],
+  ] as const;
+  return <><PageHeader title={`Olá${admin.profile?.display_name ? `, ${admin.profile.display_name}` : ""}`} description="Aqui está o resumo real da sua página." />
+    <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{stats.map(([label, value, Icon]) => <article key={label} className="rounded-2xl border border-neutral-200 bg-white p-5 shadow-sm"><div className="flex items-center justify-between"><span className="text-sm text-neutral-500">{label}</span><Icon className="text-[#806a87]" size={19} /></div><strong className="mt-3 block text-2xl">{value}</strong></article>)}</section>
+    <section className="mt-6 rounded-2xl border border-neutral-200 bg-white p-6"><h2 className="font-semibold">Próximos passos</h2><ul className="mt-4 space-y-3 text-sm text-neutral-600"><li>Revise seus links publicados.</li><li>Personalize sua imagem de compartilhamento.</li><li>Acompanhe os dados reais na seção Analytics.</li></ul></section>
+  </>;
+}

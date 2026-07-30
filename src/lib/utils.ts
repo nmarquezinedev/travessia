@@ -18,8 +18,13 @@ export function normalizeUrl(input: string): string {
 
 export function isSafeUrl(input: string): boolean {
   try {
-    const url = new URL(normalizeUrl(input));
-    return allowedProtocols.has(url.protocol);
+    const decoded = decodeURIComponent(input);
+    const normalized = normalizeUrl(input);
+    if (/[\u0000-\u001f\u007f'"]/.test(decoded) || input.trim().startsWith("//")) return false;
+    const url = new URL(normalized);
+    if (!allowedProtocols.has(url.protocol) || url.username || url.password) return false;
+    if ((url.protocol === "http:" || url.protocol === "https:") && !url.hostname) return false;
+    return true;
   } catch {
     return false;
   }
@@ -36,4 +41,5 @@ export const calculateCtr = (clicks: number, views: number) =>
   views > 0 ? Number(((clicks / views) * 100).toFixed(2)) : 0;
 
 export const sanitizeFileName = (name: string) =>
-  name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9.-]+/g, "-").replace(/-+/g, "-");
+  name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+    .replace(/[^a-z0-9.-]+/g, "-").replace(/-+/g, "-").replace(/^\.+/, "").slice(0, 120);
